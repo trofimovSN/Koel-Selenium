@@ -93,22 +93,7 @@ public class PlayListTests extends BaseTest {
         homePage.deletePlaylist(playListName);
     }
 
-    @Test (enabled = false, description = "Will be refactored in Playwright framework")
-    public void checkSmartPlayList() {
-        String playListName = "SmartPlayListToDelete";
-        String sortCriteria = "Album";
-        String sortEquals = "contains";
-        String sortBy = "Unknown";
-
-        HomePage homePage = new LoginPage(DriverManager.getDriver())
-                .openPage()
-                .loginAsValidUser()
-                .createSmartPlaylist(playListName, sortCriteria, sortEquals, sortBy);
-        Assert.assertTrue(homePage.isPlayListDisplayed(playListName));
-        homePage.deleteSmartPL(playListName);
-    }
-
-    @Test(description = "Koel | Create New Playlist |" +
+       @Test(description = "Koel | Create New Playlist |" +
             " Verify system prevents creating a playlist with a duplicate name")
     public void checkPlayListDuplicateName() {
         User user = UserFactory.mainUser();
@@ -129,36 +114,6 @@ public class PlayListTests extends BaseTest {
             // cleanup
         } finally {
             homePage.deleteAllPlaylistsByName(playListName);
-        }
-    }
-
-    @Test(enabled = false, description = "Will be refactored in Playwright framework")//(dataProvider = "playListNames", dataProviderClass = TestDataProviders.class,
-//            description = "Koel | Create New Playlist | Boundary Testing")
-    public void checkPlayListNameParameters(String name, boolean valid) {
-        User user = UserFactory.mainUser();
-        HomePage homePage = new LoginPage(DriverManager.getDriver())
-                .openPage()
-                .loginAs(user);
-        try {
-            homePage.createPlaylist(name);
-            if (valid) {
-                Assert.assertTrue(homePage.isSuccessToastPresent());
-                String toast = homePage.getSuccessToastText();
-                Assert.assertTrue(toast.contains("Created playlist"));
-            } else {
-                Assert.assertFalse(homePage.isSuccessToastPresent(),
-                        "Playlist should NOT be created for name: " + name);
-                Assert
-                        .assertTrue(homePage.isRedFramePresent(),
-                                "Validation border expected");
-            }
-        } finally {
-            try {
-                if (homePage.isPlayListDisplayed(name)) {
-                    homePage.deletePlaylist(name);
-                }
-            } catch (Exception ignored) {
-            }
         }
     }
 
@@ -194,8 +149,8 @@ public class PlayListTests extends BaseTest {
         Assert.assertTrue(homePage.isNoFavoritesPresent(), " 'No favorites yet' message not displayed");
     }
 
-    @Test(enabled = false, description = "Will be refactored in Playwright framework")//(description = "Koel | Favorites | " +
-//            "User should be able to download songs from the Favorites playlist page")
+    @Test(description = "Koel | Favorites | " +
+            "User should be able to download songs from the Favorites playlist page")
     public void checkFavoritesDownload() {
         ChromeDriver driver = (ChromeDriver) DriverManager.getDriver();
         ApiNetworkInterceptor interceptor = new ApiNetworkInterceptor(driver);

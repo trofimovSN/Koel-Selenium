@@ -7,7 +7,6 @@ import models.User;
 import models.UserFactory;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 import pages.BasePage;
 import pages.LoginPage;
 import pages.ProfilePage;
@@ -208,33 +207,6 @@ public class ProfilePageTest extends BaseTest {
         profilePage.currentPass(password)
                 .setNewEmail(oldEmail);
         Assert.assertTrue(profilePage.getSuccessMessage().contains("updated"));
-    }
-
-    @Test(enabled = false, description = "Will be refactored in Playwright framework") // dataProvider = "EmailChangeNegativeScenarios", dataProviderClass = TestDataProviders.class,
-//            description = "Koel | Update email | Change email validation scenarios")
-    public void changeEmailValidation(String email, String scenarioDescription) {
-        SoftAssert soft = new SoftAssert();
-        User user = UserFactory.mainUser();
-        String password = user.getPassword();
-        String oldEmail = user.getEmail();
-        String invalidEmail = email;
-        ProfilePage profilePage = new LoginPage(DriverManager.getDriver())
-                .openPage()
-                .loginAs(user)
-                .getProfile()
-                .currentPass(password)
-                .disableHtml5Validation();
-        profilePage.setNewEmail(invalidEmail);
-        soft.assertFalse(profilePage.qucickSuccessCheck()
-                .contains("update"), "Invalid Email "
-                + scenarioDescription + " has been accepted");
-        soft.assertTrue(profilePage
-                        .isErrorMessageDisplayed(),
-                "Error message not displayed for" + scenarioDescription);
-        profilePage.currentPass(password)
-                .setNewEmail(oldEmail);
-        Assert.assertTrue(profilePage.getSuccessMessage().contains("updated"));
-        soft.assertAll();
     }
 
     @Test(description = "Regression| Update email | " +

@@ -31,29 +31,6 @@ public class HomepageTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(enabled = false, description = "Will be refactored in Playwright framework")//(description = "Koel | Albums | Check albums contain name and artist")
-    public void checkAlbumCoverName() {
-        SoftAssert softAssert = new SoftAssert();
-        User user = UserFactory.mainUser();
-        HomePage homePage = new LoginPage(DriverManager.getDriver())
-                .openPage()
-                .loginAs(user)
-                .clickAlbumsButton();
-        List<String> allAlbums = homePage.getAllAlbumNames();
-        List<String> allArtists = homePage.getAllArtistNames();
-        for (int i = 0; i < allAlbums.size(); i++) {
-            String albumName = allAlbums.get(i);
-            softAssert.assertFalse(albumName
-                    .isEmpty(), "Album # " + (i + 1) + " has an empty name");
-        }
-        for (int i = 0; i < allArtists.size(); i++) {
-            String artistName = allArtists.get(i);
-            softAssert.assertFalse(artistName
-                    .isEmpty(), "Album # " + (i + 1) + " has an empty artist name");
-        }
-        softAssert.assertAll();
-    }
-
     @Test(description = "Koel | Albums | Verify presence of Download and Shuffle icons")
     public void checkAlbumIcons() {
         SoftAssert softAssert = new SoftAssert();
